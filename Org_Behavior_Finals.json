@@ -1,1 +1,150 @@
-
+[
+{
+"tag": "[W7 L1]",
+"question": "Valence is the belief that successful performance will lead to a specific outcome or reward?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. The subjective belief that successful performance will lead to a specific outcome or reward is Instrumentality (P → O). Valence (V) refers to the personal value, attractiveness, or desirability an employee places on that reward.\n\n🧠 MEMORY HOOK: Instrumentality = 'Will performance deliver the prize?' Valence = 'Do I actually want the prize?'"
+},
+{
+"tag": "[W7 L1]",
+"question": "In Adam's Equity Theory of Motivation, the employee calculate the ratio of what they put into their job versus what they get out of it, and then compare this ratio to their peers or colleagues?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. The core mechanism of J. Stacy Adams' Equity Theory is that employees mentally calculate the ratio of their own inputs (time, effort, skills, loyalty) versus outputs (salary, bonuses, benefits, promotions) and compare that ratio against referent peers or colleagues.\n\n🧠 MEMORY HOOK: Equity Theory is never about absolute pay—it is always about the peer comparison ratio!"
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "How do Process Theories of Motivation (such as Adams' Equity Theory and Vroom's Expectancy Theory) differ from Content Theories (such as Maslow's and Herzberg's theories)?",
+"options": [
+"Process theories focus on WHAT internal needs motivate people, while Content theories focus on HOW fairness is calculated.",
+"Process theories focus on HOW cognitive calculations, perceptions of fairness, and expectations drive effort, while Content theories focus on WHAT internal needs motivate individuals.",
+"Process theories apply only to executive leadership, while Content theories apply only to entry-level employees.",
+"Process theories ignore financial rewards completely, whereas Content theories rely exclusively on salary."
+],
+"correctAnswerIndex": 1,
+"explanation": "Content Theories (Week 6) examine WHAT internal needs motivate people, whereas Process Theories (Week 7) explain HOW cognitive calculations, fairness comparisons, and reward expectations drive human effort and behavior.\n\n🧠 MEMORY HOOK: Content = WHAT is inside the box (Needs). Process = HOW the brain calculates the next move (Fairness & Probability)."
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "A skilled CNC machinist discovers that a junior coworker with less training receives a higher bonus for identical output. According to Adam's Equity Theory, what state is the machinist experiencing, and what is a likely behavioral response?",
+"options": [
+"Overreward Inequity; feeling guilty and rationalizing superior talent",
+"Perceived Equity; feeling valued and sustaining high performance",
+"Underreward Inequity; feeling demotivated and reducing effort, asking for a raise, or seeking turnover",
+"Zero Valence; ignoring peer pay because only absolute compensation matters"
+],
+"correctAnswerIndex": 2,
+"explanation": "When an employee's personal Outcome/Input ratio is lower than a referent peer's ratio, they experience Underreward (Negative) Inequity—leading to frustration, reduced effort, raise requests, quiet quitting, or turnover.\n\n🧠 MEMORY HOOK: Personal Ratio < Peer Ratio = Underreward Inequity. When the scale tips against you, motivation drains out."
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "An automation technician is highly confident they can debug a PLC controller (High Expectancy) and deeply values an international visa sponsorship (High Valence), but knows management awards sponsorships based on family ties rather than merit. Under Vroom's Expectancy Theory (M = E × I × V), what happens to Instrumentality and total motivation?",
+"options": [
+"Instrumentality drops to zero, causing total motivation to collapse to zero.",
+"Instrumentality stays high, and total motivation remains moderate because Expectancy and Valence are high.",
+"Valence becomes negative, while Instrumentality remains unchanged.",
+"Expectancy drops to zero, because the technician loses confidence in their technical skills."
+],
+"correctAnswerIndex": 0,
+"explanation": "Instrumentality (P → O) depends on trust in leadership that performance actually delivers the promised reward. Because Vroom's formula is multiplicative (M = E × I × V), a zero Instrumentality collapses total motivation to zero.\n\n🧠 MEMORY HOOK: Multiplication Rule of Vroom—any broken link (0) in the E × I × V chain turns total motivation into ZERO."
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "In Mike Clayton's video case study on the Expectancy Chain, why does the younger son lack motivation to do chores despite believing he can complete them (High Expectancy) and trusting his father will pay him (High Instrumentality)?",
+"options": [
+"He experiences Overreward Inequity compared to his older brother.",
+"He has Low Valence because he would rather hang out with friends than earn the offered money.",
+"The task complexity is too high without modular sub-targets.",
+"His father constantly finds fault with his work, destroying his Expectancy."
+],
+"correctAnswerIndex": 1,
+"explanation": "In Mike Clayton's case study, the older son suffered from Low Expectancy (father always found fault), whereas the younger son had High Expectancy and High Instrumentality but Low Valence because he did not desire the monetary reward.\n\n🧠 MEMORY HOOK: Older son = 'I can't please Dad' (Low Expectancy). Younger son = 'I'd rather see my friends than take cash' (Low Valence)."
+},
+{
+"tag": "[W7 L1 ETC]",
+"question": "According to Prof. Monroy's managerial lessons on Adam's Equity Theory, why must managers proactively monitor tenured employees who acquire new specialized skills over time?",
+"options": [
+"Because equity shifts over time—as inputs increase while pay stays flat, skilled workers sink into negative underreward inequity.",
+"Because overpaying struggling workers automatically motivates high performers to work harder.",
+"Because keeping salary criteria secret completely eliminates social comparisons among peers.",
+"Because tenured workers only evaluate absolute pay and never compare ratios with coworkers."
+],
+"correctAnswerIndex": 0,
+"explanation": "Equity is dynamic, not static. When tenured employees build new skills and increase their inputs without corresponding adjustments in outcomes, they drift into negative inequity—so leaders must reassess compensation before receiving a resignation letter.\n\n🧠 MEMORY HOOK: Skills go up + Pay stays flat = Delayed Underreward Inequity. Adjust the ratio before the resignation letter lands."
+},
+{
+"tag": "[W7 L2]",
+"question": "Motivation through Goal Setting proves that setting easy, general targets like "do your best" is the most effective way to drive employee effort and performance?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 1,
+"explanation": "FALSE. Research by Edwin Locke and Gary Latham proves that vague advice like 'do your best' yields lower performance. Maximum motivation and effort are achieved when goals are clear, specific, and challenging yet attainable.\n\n🧠 MEMORY HOOK: Vague goals produce vague effort; challenging specific goals produce peak performance!"
+},
+{
+"tag": "[W7 L2]",
+"question": "According to Locke and Latham's Five Principles, task complexity requires leaders to break down massive, intricate projects into smaller, manageable sub-targets?",
+"options": [
+"TRUE",
+"FALSE"
+],
+"correctAnswerIndex": 0,
+"explanation": "TRUE. When projects are intricate, Locke and Latham's Task Complexity principle requires leaders to decompose them into modular, sequential sub-targets to prevent cognitive overload and keep workers confident.\n\n🧠 MEMORY HOOK: High complexity demands modular sub-goals—break big engineering projects into manageable milestones!"
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "When a manager institutes weekly sprint reviews so automation programmers can verify whether their code passes unit tests and correct bugs early, which of Locke and Latham's Five Core Principles of Goal Setting is being applied?",
+"options": [
+"Challenge",
+"Commitment",
+"Feedback",
+"Clarity"
+],
+"correctAnswerIndex": 2,
+"explanation": "Feedback provides ongoing progress tracking so employees can calibrate their effort, adjust technical methods, and correct errors early rather than discovering failures too late.\n\n🧠 MEMORY HOOK: Weekly unit test reviews act like a closed-loop sensor—continuous Feedback keeps performance calibrated."
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "Which of the following lists all Four Pillars of Behavior Change that explain how clear, challenging goals improve job performance?",
+"options": [
+"Clarity, Challenge, Commitment, and Feedback",
+"Directing attention, Mobilizing effort, Sustaining persistence, and Building strategies",
+"Specific, Measurable, Attainable, and Relevant",
+"Expectancy, Instrumentality, Valence, and Equity"
+],
+"correctAnswerIndex": 1,
+"explanation": "Structured goals alter workplace output through four behavioral mechanisms: Directing attention (filtering distractions), Mobilizing effort (matching task difficulty), Sustaining persistence (enduring obstacles), and Building strategies (inventing better workflows).\n\n🧠 MEMORY HOOK: Goals act like CNC G-code: Aim (Attention) → Power (Effort) → Endurance (Persistence) → Smart Tooling (Strategies)."
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "In Locke and Latham's Goal-Setting Theory, replacing a vague desire to "save money" with a concrete plan to "save $500 per month for 10 months to build a $5,000 emergency fund" primarily demonstrates which core principle?",
+"options": [
+"Clarity",
+"Task Complexity",
+"Overreward Inequity",
+"Instrumentality"
+],
+"correctAnswerIndex": 0,
+"explanation": "Clarity requires goals to be precise, measurable, and unambiguous. Specifying '$500/month for 10 months to save $5,000' removes guesswork and gives exact milestone tracking.\n\n🧠 MEMORY HOOK: 'Save money' is foggy; '$500/month × 10 months = $5,000' is crystal Clear (Clarity)."
+},
+{
+"tag": "[W7 L2 ETC]",
+"question": "In the SMART Goal Framework, what do the five letters stand for?",
+"options": [
+"Simple, Motivational, Actionable, Realistic, Trackable",
+"Specific, Measurable, Attainable, Relevant, Time-Bound",
+"Strategic, Meaningful, Ambitious, Repeatable, Timed",
+"Structured, Manageable, Aligned, Reliable, Tested"
+],
+"correctAnswerIndex": 1,
+"explanation": "SMART stands for Specific (clear deliverable), Measurable (quantifiable metrics), Attainable (realistic within resources), Relevant (aligned with priorities), and Time-Bound (clear deadline).\n\n🧠 MEMORY HOOK: S-M-A-R-T = Specific, Measurable, Attainable, Relevant, Time-Bound—every letter kills procrastination and ambiguity."
+}
+]
