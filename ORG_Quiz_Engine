@@ -4,430 +4,925 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organizational Behavior Midterms Review</title>
+    <title>Organizational Behavior Exam Review Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #eef2ff 0%, #f3f4f6 45%, #f8fafc 100%);
+            color: #1f2937;
+        }
         .glass-panel {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
         }
-        .correct { border-color: #10b981; background-color: #d1fae5; color: #065f46; }
-        .incorrect { border-color: #ef4444; background-color: #fee2e2; color: #991b1b; }
+        .mode-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mode-card:hover:not(.mode-disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.18);
+        }
+        .correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #065f46 !important;
+        }
+        .incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #991b1b !important;
+        }
         .hidden { display: none !important; }
-        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        
+
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
         .filter-btn {
-            padding: 0.35rem 1rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 9999px;
-            font-size: 0.875rem;
+            font-size: 0.8125rem;
             font-weight: 600;
-            transition: all 0.2s;
-            background-color: #f3f4f6;
-            color: #4b5563;
-            border: 1px solid #e5e7eb;
+            transition: all 0.18s ease;
+            background-color: #ffffff;
+            color: #475569;
+            border: 1px solid #e2e8f0;
             cursor: pointer;
         }
-        .filter-btn:hover { background-color: #e5e7eb; }
+        .filter-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
         .filter-btn.active {
             background-color: #4f46e5;
-            color: white;
+            color: #ffffff;
             border-color: #4f46e5;
-            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
         }
+        .filter-btn.active-finals {
+            background-color: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
+        }
+        .option-badge {
+            min-width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: #f1f5f9;
+            color: #475569;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        .correct .option-badge { background-color: #10b981; color: #ffffff; }
+        .incorrect .option-badge { background-color: #ef4444; color: #ffffff; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center py-8 px-4 sm:px-6">
 
-    <header class="mb-8 text-center max-w-4xl w-full">
-        <div class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full font-semibold tracking-wide mb-3">
-            MIDTERM EXAM: OCT 18, 2026
+    <!-- Dynamic Page Header -->
+    <header class="mb-7 text-center max-w-4xl w-full">
+        <div id="header-badge" class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-3">
+            <span>ORGANIZATIONAL BEHAVIOR • MASTER REVIEW HUB</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2 tracking-tight">Organizational Behavior Midterms Review</h1>
-        <p class="text-gray-500 text-lg">Comprehensive Master Deck (Dynamic Fetch)</p>
+        <h1 id="header-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 tracking-tight">
+            Organizational Behavior Review
+        </h1>
+        <p id="header-subtitle" class="text-slate-500 text-base sm:text-lg">
+            Choose your exam deck below — synced live with your GitHub repository
+        </p>
     </header>
 
-    <main class="w-full max-w-4xl glass-panel p-6 sm:p-10 relative overflow-hidden flex flex-col min-h-[600px]">
-        
-        <!-- Welcome & Loading Screen -->
-        <div id="welcome-screen" class="text-center fade-in py-8 flex flex-col justify-center items-center h-full flex-grow">
-            <h2 class="text-2xl font-bold mb-4 text-gray-800">Welcome back! I am MAIA.</h2>
-            <p class="mb-8 text-gray-600 max-w-xl mx-auto leading-relaxed">
-                I am currently syncing with your GitHub repository to fetch the latest midterm questions, including targeted lecture materials and ETC expansion questions.
-            </p>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10 text-left w-full">
-                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 shadow-sm">
-                    <h3 class="font-semibold text-gray-700 mb-1 flex items-center">
-                        <svg class="w-5 h-5 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                        Dynamic Database
-                    </h3>
-                    <p class="text-sm text-gray-500">Questions are pulled live from your secure GitHub repository.</p>
+    <main class="w-full max-w-4xl glass-panel p-5 sm:p-9 relative overflow-hidden flex flex-col min-h-[620px]">
+
+        <!-- ========================================================= -->
+        <!-- 1. LANDING / MODE SELECTION SCREEN                        -->
+        <!-- ========================================================= -->
+        <div id="welcome-screen" class="fade-in flex flex-col justify-between flex-grow py-2">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Welcome back! I am MAIA.</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    Select whether you want to review the <strong>Midterm Archive</strong> or prepare for the upcoming <strong>Finals Exam</strong> (covering the Week 7 overlap through Week 14).
+                </p>
+            </div>
+
+            <!-- Dual Exam Mode Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+
+                <!-- MIDTERM MODE CARD -->
+                <div id="card-midterms" class="mode-card flex flex-col justify-between bg-white rounded-2xl border-2 border-indigo-100 p-6 shadow-sm relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                WEEKS 1 – 7
+                            </span>
+                            <span id="midterms-status-pill" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span>
+                                Syncing...
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-1.5">Midterm Mode</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                            Foundational OB concepts, organizational culture, global mindset, perception, attribution, personality, EQ, and motivation theories.
+                        </p>
+                        <div id="midterms-meta" class="flex flex-wrap gap-2 mb-6 text-xs text-slate-500 font-medium">
+                            <span class="bg-slate-100 px-2.5 py-1 rounded-md">Loading deck metrics...</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-start-midterms" onclick="launchMode('midterms')" disabled
+                        class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                        <span>Syncing Midterms...</span>
+                    </button>
                 </div>
-                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 shadow-sm">
-                    <h3 class="font-semibold text-gray-700 mb-1 flex items-center">
-                        <svg class="w-5 h-5 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
-                        Advanced Filtering
-                    </h3>
-                    <p class="text-sm text-gray-500">Sort by specific Weeks (W1-W7) and specific Lessons (L1, L2, ETC).</p>
+
+                <!-- FINALS MODE CARD -->
+                <div id="card-finals" class="mode-card flex flex-col justify-between bg-white rounded-2xl border-2 border-teal-100 p-6 shadow-sm relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                                WEEKS 7 – 14 • FINALS
+                            </span>
+                            <span id="finals-status-pill" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span>
+                                Syncing...
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-1.5">Finals Mode</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                            Covers the Week 7 overlap through Week 14 (Lessons 1 &amp; 2), combining True/False source drills and curated Multiple Choice exam concepts.
+                        </p>
+                        <div id="finals-meta" class="flex flex-wrap gap-2 mb-6 text-xs text-slate-500 font-medium">
+                            <span class="bg-slate-100 px-2.5 py-1 rounded-md">Checking repository...</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-start-finals" onclick="launchMode('finals')" disabled
+                        class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                        <span>Syncing Finals...</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Study Features Bar & Repo Refresh -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        Week, Lesson &amp; Question Type Filters
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        Dedicated Memory Hooks
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Shuffle &amp; Retry Missed
+                    </span>
+                </div>
+
+                <button onclick="syncAllDecks()" id="refresh-repo-btn" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-white border border-indigo-200 hover:border-indigo-300 px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 flex-shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Re-sync GitHub
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. ACTIVE QUIZ SCREEN                                     -->
+        <!-- ========================================================= -->
+        <div id="quiz-container" class="hidden fade-in flex-grow flex-col">
+
+            <!-- Top Action Bar: Back to Modes + Study Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200">
+                <button onclick="returnToLanding()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-lg transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Switch Exam Mode
+                </button>
+
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <!-- Missed Review Banner Badge (Hidden unless in retry missed mode) -->
+                    <span id="retry-mode-badge" class="hidden text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-full">
+                        Retrying Missed Questions
+                    </span>
+
+                    <!-- Shuffle Toggle -->
+                    <button id="shuffle-toggle-btn" onclick="toggleShuffle()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all" title="Randomize question order and MCQ option order (keeps True/False fixed)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h5l2 5m0 0l4 10h5m-9-10l4-5h5M4 20h5l2-5"></path></svg>
+                        <span id="shuffle-label">Shuffle: OFF</span>
+                    </button>
+
+                    <!-- Filter Panel Collapse Toggle (Helpful on Mobile) -->
+                    <button id="toggle-filters-btn" onclick="toggleFiltersPanel()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        <span id="filters-toggle-label">Hide Filters</span>
+                    </button>
                 </div>
             </div>
 
-            <button id="start-btn" onclick="startQuiz()" class="bg-gray-400 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-transform text-lg flex items-center cursor-not-allowed" disabled>
-                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Syncing Database...
-            </button>
-            <p id="db-status" class="mt-4 text-xs font-mono text-gray-400"></p>
-        </div>
-
-        <div id="quiz-container" class="hidden fade-in flex-grow flex-col">
-            
-            <div class="mb-6 pb-4 border-b border-gray-200 bg-gray-50 p-4 rounded-xl">
-                <div class="mb-4">
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">1. Select Week</p>
-                    <div id="week-filters" class="flex flex-wrap gap-2">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
+            <!-- Multi-Tier Filter Control Box -->
+            <div id="filters-panel" class="mb-6 bg-slate-50 border border-slate-200/80 p-4 rounded-xl space-y-4">
                 <div>
-                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">2. Select Lesson</p>
-                    <div id="lesson-filters" class="flex flex-wrap gap-2">
-                         <!-- Populated dynamically -->
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">1. Select Week</p>
+                    <div id="week-filters" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200/70">
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">2. Select Lesson</p>
+                        <div id="lesson-filters" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">3. Question Format</p>
+                        <div id="type-filters" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Progress Header -->
-            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-100">
                 <div class="flex flex-col">
-                     <span id="question-tracker" class="text-sm font-bold text-gray-400 tracking-wider"></span>
-                     <span id="week-tag" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded mt-1 inline-block w-max"></span>
+                    <span id="question-tracker" class="text-xs sm:text-sm font-bold text-slate-400 tracking-wider uppercase"></span>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span id="week-tag" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md"></span>
+                        <span id="type-badge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md"></span>
+                    </div>
                 </div>
                 <div class="flex flex-col items-end">
-                    <span id="score-tracker" class="text-sm font-semibold text-gray-500 mb-1">Score: 0</span>
-                    <div class="h-2 w-32 bg-gray-200 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%;"></div>
+                    <span id="score-tracker" class="text-sm font-bold text-slate-700 mb-1.5">Score: 0</span>
+                    <div class="h-2.5 w-36 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Question Area -->
-            <h3 id="question-text" class="text-xl sm:text-2xl font-bold mb-6 text-gray-800 leading-snug"></h3>
-            
-            <!-- Options Grid -->
-            <div id="options-container" class="grid grid-cols-1 gap-3 sm:gap-4 mb-6 flex-grow">
-                <!-- Buttons injected via JS -->
-            </div>
+            <!-- Question Text -->
+            <h3 id="question-text" class="text-lg sm:text-2xl font-bold mb-6 text-slate-900 leading-snug"></h3>
 
-            <!-- Explanation Box -->
-            <div id="explanation-box" class="hidden border-l-4 border-indigo-500 bg-indigo-50 p-5 rounded-r-lg mt-2 fade-in mb-6">
-                <div class="flex items-start">
-                    <svg class="w-6 h-6 text-indigo-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <div>
-                        <h4 class="font-bold text-indigo-900 mb-1">MAIA's Explanation</h4>
-                        <p id="explanation-text" class="text-indigo-800 text-sm leading-relaxed"></p>
+            <!-- Answer Options Grid -->
+            <div id="options-container" class="grid grid-cols-1 gap-3 mb-6 flex-grow"></div>
+
+            <!-- MAIA Explanation + Dedicated Memory Hook Panel -->
+            <div id="explanation-box" class="hidden fade-in mb-6 space-y-3">
+                <div id="explanation-main" class="border-l-4 border-indigo-500 bg-indigo-50/80 p-5 rounded-r-xl">
+                    <div class="flex items-start">
+                        <svg class="w-5 h-5 text-indigo-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <h4 class="font-bold text-indigo-950 text-sm mb-1">MAIA's Explanation</h4>
+                            <p id="explanation-text" class="text-indigo-900 text-sm leading-relaxed whitespace-pre-line"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Separate Memory Hook Callout (Auto-extracted when present) -->
+                <div id="memory-hook-box" class="hidden border-l-4 border-amber-500 bg-amber-50/90 p-4 rounded-r-xl">
+                    <div class="flex items-start">
+                        <span class="text-lg mr-2.5 leading-none mt-0.5" aria-hidden="true">🧠</span>
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-1">Memory Hook</h4>
+                            <p id="memory-hook-text" class="text-amber-950 text-sm leading-relaxed font-medium"></p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Navigation -->
-            <div class="flex justify-between items-center mt-auto pt-6 border-t border-gray-100">
-                 <button id="prev-btn" onclick="prevQuestion()" class="text-gray-500 hover:text-indigo-600 font-medium px-4 py-2 transition-colors opacity-50 cursor-not-allowed flex items-center" disabled>
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            <!-- Bottom Navigation -->
+            <div class="flex justify-between items-center mt-auto pt-5 border-t border-slate-100">
+                <button id="prev-btn" onclick="prevQuestion()" class="text-slate-500 hover:text-indigo-600 font-semibold px-4 py-2.5 rounded-lg transition-colors opacity-40 cursor-not-allowed flex items-center text-sm" disabled>
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     Previous
-                 </button>
-                 <button id="next-btn" onclick="nextQuestion()" class="bg-gray-900 hover:bg-black text-white font-semibold py-3 px-8 rounded-lg transition-colors hidden shadow-md flex items-center">
+                </button>
+
+                <span class="hidden sm:inline text-xs text-slate-400">Tip: Press 1–4 to answer, Enter for next</span>
+
+                <button id="next-btn" onclick="nextQuestion()" class="bg-slate-900 hover:bg-black text-white font-semibold py-2.5 px-7 rounded-xl transition-all hidden shadow-md flex items-center text-sm">
                     Next Question
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                 </button>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
             </div>
         </div>
 
-        <div id="results-screen" class="hidden text-center fade-in py-10 flex-col items-center justify-center h-full flex-grow">
-            <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-100 rounded-full mb-6">
+        <!-- ========================================================= -->
+        <!-- 3. RESULTS SCREEN                                         -->
+        <!-- ========================================================= -->
+        <div id="results-screen" class="hidden text-center fade-in py-8 flex-col items-center justify-center flex-grow">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-100 rounded-full mb-5">
                 <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             </div>
-            <h2 class="text-3xl font-bold text-gray-900 mb-2">Review Complete!</h2>
-            <p id="final-score" class="text-xl mb-8 text-gray-600 font-medium"></p>
-            
-            <button onclick="resetQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform transform hover:scale-105">
-                Back to Selection
-            </button>
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Review Session Complete!</h2>
+            <p id="results-mode-label" class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4"></p>
+            <div id="final-score" class="text-xl mb-6 text-slate-700 font-medium max-w-lg"></div>
+
+            <!-- Score Breakdown Chips -->
+            <div id="results-breakdown" class="flex flex-wrap justify-center gap-3 mb-8 text-xs font-semibold"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="retry-missed-btn" onclick="retryMissedQuestions()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all">
+                    Retry Missed Questions
+                </button>
+                <button onclick="retakeCurrentDeck()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all">
+                    Retake Current Selection
+                </button>
+                <button onclick="returnToLanding()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-xl transition-all">
+                    Back to Exam Modes
+                </button>
+            </div>
         </div>
 
     </main>
 
-    <footer class="mt-8 text-center text-xs sm:text-sm text-gray-400 pb-10">
-        <p>Developed for Organizational Behavior Students. Powered by MAIA.</p>
+    <footer class="mt-8 text-center text-xs sm:text-sm text-slate-400 pb-8">
+        <p>Developed for Organizational Behavior Students • Powered by MAIA (v2 Dual-Mode Engine)</p>
     </footer>
 
     <script>
-        // Use a CORS proxy if raw.githubusercontent throws a cross-origin error, or rely on raw.githubusercontent.com which usually sets CORS correctly.
-        const DATA_URL = "https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Midterms.json";
-        let masterQuizData = []; // Will be populated via fetch
-        let quizData = [];       // Filtered subset for current review session
-        
+        // =========================================================================
+        // 1. REPOSITORY CONFIGURATION (Add or edit raw GitHub JSON URLs here)
+        // =========================================================================
+        const EXAM_CONFIG = {
+            midterms: {
+                id: 'midterms',
+                name: 'Midterm Mode',
+                badge: 'MIDTERM ARCHIVE • WEEKS 1–7',
+                title: 'Organizational Behavior — Midterms Review',
+                subtitle: 'Master Deck (Weeks 1–7 • Lectures & ETC Expansion)',
+                url: 'https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Midterms.json',
+                accent: 'indigo'
+            },
+            finals: {
+                id: 'finals',
+                name: 'Finals Mode',
+                badge: 'FINALS EXAM PREP • WEEKS 7–14',
+                title: 'Organizational Behavior — Finals Review',
+                subtitle: 'Weeks 7–14 (Lesson 1 & 2 • True/False + Curated MCQs)',
+                url: 'https://raw.githubusercontent.com/yjmechray/Organizational_Behavior/refs/heads/main/Org_Behavior_Finals.json',
+                accent: 'teal'
+            }
+        };
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        const loadedDecks = {
+            midterms: null,
+            finals: null
+        };
+
+        let activeMode = null;          // 'midterms' | 'finals'
+        let masterQuizData = [];        // Full dataset for the active exam mode
+        let quizData = [];              // Active filtered/shuffled working session
         let currentQuestionIndex = 0;
-        let score = 0;
         let userAnswers = [];
         let isAnswered = false;
+        let isRetryMissedMode = false;
 
-        // Filter State
+        // Filter & Study Toggles
         let currentWeekFilter = 'ALL';
         let currentLessonFilter = 'ALL';
+        let currentTypeFilter = 'ALL';  // 'ALL' | 'MCQ' | 'TF'
+        let shuffleEnabled = false;
+        let filtersVisible = true;
 
-        // DOM Elements
+        // DOM References
+        const headerBadge = document.getElementById('header-badge');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+
         const welcomeScreen = document.getElementById('welcome-screen');
         const quizContainer = document.getElementById('quiz-container');
         const resultsScreen = document.getElementById('results-screen');
-        const startBtn = document.getElementById('start-btn');
-        const dbStatus = document.getElementById('db-status');
-        
+
+        const filtersPanel = document.getElementById('filters-panel');
+        const filtersToggleLabel = document.getElementById('filters-toggle-label');
         const weekFiltersContainer = document.getElementById('week-filters');
         const lessonFiltersContainer = document.getElementById('lesson-filters');
-        
+        const typeFiltersContainer = document.getElementById('type-filters');
+
+        const retryModeBadge = document.getElementById('retry-mode-badge');
+        const shuffleToggleBtn = document.getElementById('shuffle-toggle-btn');
+        const shuffleLabel = document.getElementById('shuffle-label');
+
+        const questionTracker = document.getElementById('question-tracker');
+        const weekTag = document.getElementById('week-tag');
+        const typeBadge = document.getElementById('type-badge');
+        const scoreTracker = document.getElementById('score-tracker');
+        const progressBar = document.getElementById('progress-bar');
+
         const questionText = document.getElementById('question-text');
         const optionsContainer = document.getElementById('options-container');
         const explanationBox = document.getElementById('explanation-box');
         const explanationText = document.getElementById('explanation-text');
-        
-        const questionTracker = document.getElementById('question-tracker');
-        const weekTag = document.getElementById('week-tag');
-        const scoreTracker = document.getElementById('score-tracker');
-        const progressBar = document.getElementById('progress-bar');
-        
+        const memoryHookBox = document.getElementById('memory-hook-box');
+        const memoryHookText = document.getElementById('memory-hook-text');
+
         const nextBtn = document.getElementById('next-btn');
         const prevBtn = document.getElementById('prev-btn');
 
-        window.onload = async function() {
-            try {
-                dbStatus.innerText = "Connecting to GitHub repository...";
-                // Append a timestamp to prevent aggressive caching
-                const fetchUrl = `${DATA_URL}?t=${new Date().getTime()}`;
-                
-                const response = await fetch(fetchUrl, {
-                    method: 'GET',
-                    headers: {
-                        'Accept': 'application/json',
-                    }
-                });
-                
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                
-                const data = await response.json();
-                masterQuizData = data;
-                dbStatus.innerText = `Successfully loaded ${masterQuizData.length} questions from remote database.`;
-                
-                // Extract unique filters and build UI
-                buildFilterUI();
-                
-                // Enable Start Button
-                startBtn.disabled = false;
-                startBtn.classList.replace('bg-gray-400', 'bg-indigo-600');
-                startBtn.classList.add('hover:bg-indigo-700', 'hover:scale-105', 'active:scale-95', 'cursor-pointer');
-                startBtn.innerHTML = 'Begin Review';
+        // =========================================================================
+        // 3. HELPER UTILITIES
+        // =========================================================================
 
-            } catch (error) {
-                console.error("Failed to fetch quiz data:", error);
-                startBtn.innerHTML = 'Error Loading Data';
-                dbStatus.innerText = "Could not connect to GitHub. Please check the URL or your connection.";
-                dbStatus.classList.replace('text-gray-400', 'text-red-500');
+        /** Determines whether a question object is a True/False question. */
+        function isTrueFalseQuestion(q) {
+            if (!q || !Array.isArray(q.options) || q.options.length !== 2) return false;
+            const norm = q.options.map(opt => String(opt).trim().toUpperCase());
+            return norm.includes('TRUE') && norm.includes('FALSE');
+        }
+
+        /** Splits explanation into main reasoning and optional 🧠 MEMORY HOOK callout. */
+        function parseExplanation(rawText) {
+            const safeText = rawText || 'No explanation provided.';
+            const hookRegex = /(?:^|\n\s*)\u{1F9E0}\s*MEMORY HOOK:\s*/u;
+            const match = safeText.match(hookRegex);
+
+            if (!match) {
+                return { main: safeText.trim(), hook: null };
             }
-        };
 
-        function buildFilterUI() {
-            const weeks = new Set(['ALL']);
-            const lessons = new Set(['ALL']);
+            const splitIndex = match.index;
+            const mainPart = safeText.slice(0, splitIndex).trim();
+            const hookPart = safeText.slice(splitIndex + match[0].length).trim();
+            return { main: mainPart || safeText.trim(), hook: hookPart || null };
+        }
 
-            // Parse tags like "[W1 L1]", "[W3 L2 ETC]"
-            masterQuizData.forEach(q => {
-                const tagStr = q.tag || "";
-                
-                // Extract Week (e.g., W1, W2)
-                const weekMatch = tagStr.match(/(W\d+)/);
-                if (weekMatch) weeks.add(weekMatch[1]);
+        /** Fisher-Yates shuffle returning a new shuffled array. */
+        function shuffleArray(items) {
+            const copy = [...items];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
-                // Extract Lesson (e.g., L1, L2)
-                const lessonMatch = tagStr.match(/(L\d+)/);
-                if (lessonMatch) lessons.add(lessonMatch[1]);
-                
-                // Extract ETC
-                if (tagStr.includes('ETC')) lessons.add('ETC');
+        /** Prepares a session copy of questions (shuffles questions & MCQ options if enabled). */
+        function prepareSessionDeck(rawQuestions) {
+            let prepared = rawQuestions.map(q => {
+                const cloned = {
+                    ...q,
+                    options: Array.isArray(q.options) ? [...q.options] : []
+                };
+
+                // Shuffle answer options ONLY for Multiple Choice questions when shuffle is ON
+                if (shuffleEnabled && !isTrueFalseQuestion(cloned) && cloned.options.length > 1) {
+                    const indexed = cloned.options.map((text, idx) => ({
+                        text,
+                        isCorrect: idx === cloned.correctAnswerIndex
+                    }));
+                    const shuffledOpts = shuffleArray(indexed);
+                    cloned.options = shuffledOpts.map(item => item.text);
+                    cloned.correctAnswerIndex = shuffledOpts.findIndex(item => item.isCorrect);
+                }
+                return cloned;
             });
 
-            // Build Week Buttons
-            Array.from(weeks).sort().forEach(week => {
+            if (shuffleEnabled) {
+                prepared = shuffleArray(prepared);
+            }
+            return prepared;
+        }
+
+        /** Exact token matching so W1 never accidentally matches W10-W14 (or L1 with L10). */
+        function tagHasToken(tagStr, token) {
+            if (!tagStr) return false;
+            const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp(`\\b${escaped}\\b`, 'i').test(tagStr);
+        }
+
+        /** Numeric comparator for week/lesson tags (W1..W14, L1..L10, ETC last). */
+        function sortTagKeys(keys, prefix) {
+            return Array.from(keys).sort((a, b) => {
+                if (a === 'ALL') return -1;
+                if (b === 'ALL') return 1;
+                if (a === 'ETC') return 1;
+                if (b === 'ETC') return -1;
+                const numA = parseInt(a.replace(prefix, ''), 10);
+                const numB = parseInt(b.replace(prefix, ''), 10);
+                if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+                return a.localeCompare(b);
+            });
+        }
+
+        // =========================================================================
+        // 4. GITHUB SYNC & LANDING CARD STATUS
+        // =========================================================================
+        async function fetchSingleDeck(modeKey) {
+            const cfg = EXAM_CONFIG[modeKey];
+            const statusPill = document.getElementById(`${modeKey}-status-pill`);
+            const metaBox = document.getElementById(`${modeKey}-meta`);
+            const startBtn = document.getElementById(`btn-start-${modeKey}`);
+            const cardEl = document.getElementById(`card-${modeKey}`);
+
+            // Reset to loading UI
+            statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span> Syncing...`;
+            startBtn.disabled = true;
+            startBtn.className = 'w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition-all flex items-center justify-center gap-2';
+            startBtn.innerHTML = `<span>Syncing ${cfg.name}...</span>`;
+
+            try {
+                const fetchUrl = `${cfg.url}?t=${Date.now()}`;
+                const response = await fetch(fetchUrl, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (!response.ok) {
+                    throw new Error(response.status === 404 ? 'NOT_UPLOADED' : `HTTP_${response.status}`);
+                }
+
+                const data = await response.json();
+                if (!Array.isArray(data) || data.length === 0) {
+                    throw new Error('EMPTY_DECK');
+                }
+
+                loadedDecks[modeKey] = data;
+
+                // Calculate deck statistics
+                const tfCount = data.filter(isTrueFalseQuestion).length;
+                const mcqCount = data.length - tfCount;
+                const weeksSet = new Set();
+                data.forEach(q => {
+                    const m = (q.tag || '').match(/\b(W\d+)\b/i);
+                    if (m) weeksSet.add(m[1].toUpperCase());
+                });
+                const sortedWeeks = sortTagKeys(weeksSet, 'W');
+                const weekRange = sortedWeeks.length > 1
+                    ? `${sortedWeeks[0]}–${sortedWeeks[sortedWeeks.length - 1]}`
+                    : (sortedWeeks[0] || 'Custom');
+
+                // Update card to Ready state
+                cardEl.classList.remove('mode-disabled', 'opacity-80');
+                statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span class="text-emerald-700">Live &amp; Synced</span>`;
+                metaBox.innerHTML = `
+                    <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md font-semibold">${data.length} Questions</span>
+                    <span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${mcqCount} MCQ</span>
+                    <span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${tfCount} T/F</span>
+                    <span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${weekRange}</span>
+                `;
+
+                const btnColors = cfg.accent === 'teal'
+                    ? 'bg-teal-600 hover:bg-teal-700 shadow-teal-600/20'
+                    : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20';
+
+                startBtn.disabled = false;
+                startBtn.className = `w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white ${btnColors} shadow-md cursor-pointer transition-all flex items-center justify-center gap-2`;
+                startBtn.innerHTML = `
+                    <span>Launch ${cfg.name}</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                `;
+
+            } catch (err) {
+                loadedDecks[modeKey] = null;
+                cardEl.classList.add('mode-disabled');
+
+                if (err.message === 'NOT_UPLOADED') {
+                    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> <span class="text-amber-700">Awaiting JSON</span>`;
+                    metaBox.innerHTML = `
+                        <span class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-md">
+                            Push <strong>Org_Behavior_Finals.json</strong> to GitHub to activate automatically
+                        </span>
+                    `;
+                    startBtn.innerHTML = `<span>Waiting for Finals Deck</span>`;
+                } else {
+                    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> <span class="text-rose-700">Sync Error</span>`;
+                    metaBox.innerHTML = `<span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md">Could not load JSON (${err.message})</span>`;
+                    startBtn.innerHTML = `<span>Unavailable</span>`;
+                }
+            }
+        }
+
+        async function syncAllDecks() {
+            const refreshBtn = document.getElementById('refresh-repo-btn');
+            refreshBtn.disabled = true;
+            refreshBtn.classList.add('opacity-60');
+            await Promise.allSettled([
+                fetchSingleDeck('midterms'),
+                fetchSingleDeck('finals')
+            ]);
+            refreshBtn.disabled = false;
+            refreshBtn.classList.remove('opacity-60');
+        }
+
+        window.onload = syncAllDecks;
+
+        // =========================================================================
+        // 5. MODE LAUNCH & FILTER BUILDER
+        // =========================================================================
+        function launchMode(modeKey) {
+            if (!loadedDecks[modeKey]) return;
+
+            activeMode = modeKey;
+            masterQuizData = loadedDecks[modeKey];
+            isRetryMissedMode = false;
+            retryModeBadge.classList.add('hidden');
+
+            // Update global header theme to reflect active mode
+            const cfg = EXAM_CONFIG[modeKey];
+            headerBadge.innerText = cfg.badge;
+            headerTitle.innerText = cfg.title;
+            headerSubtitle.innerText = cfg.subtitle;
+
+            if (cfg.accent === 'teal') {
+                headerBadge.className = 'inline-flex items-center gap-2 bg-teal-100 text-teal-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-3';
+                progressBar.className = 'h-full bg-teal-600 transition-all duration-300 rounded-full';
+            } else {
+                headerBadge.className = 'inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-3';
+                progressBar.className = 'h-full bg-indigo-600 transition-all duration-300 rounded-full';
+            }
+
+            // Reset Filters
+            currentWeekFilter = 'ALL';
+            currentLessonFilter = 'ALL';
+            currentTypeFilter = 'ALL';
+
+            buildFilterUI();
+
+            // Switch Screens
+            welcomeScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            resultsScreen.classList.remove('flex');
+            quizContainer.classList.remove('hidden');
+            quizContainer.classList.add('flex');
+
+            applyFilters(true);
+        }
+
+        function returnToLanding() {
+            activeMode = null;
+            isRetryMissedMode = false;
+
+            headerBadge.className = 'inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 text-xs px-3.5 py-1.5 rounded-full font-bold tracking-wider uppercase mb-3';
+            headerBadge.innerText = 'ORGANIZATIONAL BEHAVIOR • MASTER REVIEW HUB';
+            headerTitle.innerText = 'Organizational Behavior Review';
+            headerSubtitle.innerText = 'Choose your exam deck below — synced live with your GitHub repository';
+
+            quizContainer.classList.add('hidden');
+            quizContainer.classList.remove('flex');
+            resultsScreen.classList.add('hidden');
+            resultsScreen.classList.remove('flex');
+            welcomeScreen.classList.remove('hidden');
+        }
+
+        function getActivePillClass() {
+            return activeMode === 'finals' ? 'active-finals' : 'active';
+        }
+
+        function buildFilterUI() {
+            weekFiltersContainer.innerHTML = '';
+            lessonFiltersContainer.innerHTML = '';
+            typeFiltersContainer.innerHTML = '';
+
+            const weeks = new Set(['ALL']);
+            const lessons = new Set(['ALL']);
+            let hasMCQ = false;
+            let hasTF = false;
+
+            masterQuizData.forEach(q => {
+                const tagStr = q.tag || '';
+
+                const weekMatch = tagStr.match(/\b(W\d+)\b/i);
+                if (weekMatch) weeks.add(weekMatch[1].toUpperCase());
+
+                const lessonMatch = tagStr.match(/\b(L\d+)\b/i);
+                if (lessonMatch) lessons.add(lessonMatch[1].toUpperCase());
+
+                if (/\bETC\b/i.test(tagStr)) lessons.add('ETC');
+
+                if (isTrueFalseQuestion(q)) hasTF = true;
+                else hasMCQ = true;
+            });
+
+            const activeClass = getActivePillClass();
+
+            // 1. Week Filter Pills (Numerically sorted so W7..W14 stay in exact order)
+            sortTagKeys(weeks, 'W').forEach(week => {
                 const btn = document.createElement('button');
-                btn.className = `filter-btn ${week === 'ALL' ? 'active' : ''}`;
-                btn.innerText = week === 'ALL' ? 'All Weeks' : `Week ${week.replace('W', '')}`;
+                btn.className = `filter-btn ${week === 'ALL' ? activeClass : ''}`;
+                btn.innerText = week === 'ALL' ? 'All Weeks' : `Week ${week.slice(1)}`;
                 btn.onclick = () => {
                     currentWeekFilter = week;
+                    isRetryMissedMode = false;
+                    retryModeBadge.classList.add('hidden');
                     updateFilterUI(weekFiltersContainer, btn);
-                    applyFilters();
+                    applyFilters(true);
                 };
                 weekFiltersContainer.appendChild(btn);
             });
 
-            // Build Lesson Buttons
-            Array.from(lessons).sort().forEach(lesson => {
+            // 2. Lesson Filter Pills (Numerically sorted, ETC at end)
+            sortTagKeys(lessons, 'L').forEach(lesson => {
                 const btn = document.createElement('button');
-                btn.className = `filter-btn ${lesson === 'ALL' ? 'active' : ''}`;
-                let btnText = lesson;
-                if(lesson === 'ALL') btnText = 'All Lessons';
-                else if(lesson !== 'ETC') btnText = `Lesson ${lesson.replace('L', '')}`;
-                else btnText = 'ETC / Misc';
-                
-                btn.innerText = btnText;
+                btn.className = `filter-btn ${lesson === 'ALL' ? activeClass : ''}`;
+                if (lesson === 'ALL') btn.innerText = 'All Lessons';
+                else if (lesson === 'ETC') btn.innerText = 'ETC / Extra';
+                else btn.innerText = `Lesson ${lesson.slice(1)}`;
+
                 btn.onclick = () => {
                     currentLessonFilter = lesson;
+                    isRetryMissedMode = false;
+                    retryModeBadge.classList.add('hidden');
                     updateFilterUI(lessonFiltersContainer, btn);
-                    applyFilters();
+                    applyFilters(true);
                 };
                 lessonFiltersContainer.appendChild(btn);
             });
-            
-            // Set initial working dataset
-            applyFilters(false); 
+
+            // 3. Question Format Pills (All / Multiple Choice / True or False)
+            const typeOptions = [
+                { key: 'ALL', label: 'All Types', show: true },
+                { key: 'MCQ', label: 'Multiple Choice', show: hasMCQ },
+                { key: 'TF',  label: 'True / False', show: hasTF }
+            ];
+
+            typeOptions.filter(t => t.show).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `filter-btn ${opt.key === 'ALL' ? activeClass : ''}`;
+                btn.innerText = opt.label;
+                btn.onclick = () => {
+                    currentTypeFilter = opt.key;
+                    isRetryMissedMode = false;
+                    retryModeBadge.classList.add('hidden');
+                    updateFilterUI(typeFiltersContainer, btn);
+                    applyFilters(true);
+                };
+                typeFiltersContainer.appendChild(btn);
+            });
         }
 
         function updateFilterUI(container, activeBtn) {
-            container.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            activeBtn.classList.add('active');
+            container.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'active-finals');
+            });
+            activeBtn.classList.add(getActivePillClass());
         }
 
         function applyFilters(reloadQuestion = true) {
-            quizData = masterQuizData.filter(q => {
-                const tag = q.tag || "";
-                
-                // Check Week Match
-                const matchW = currentWeekFilter === 'ALL' || tag.includes(currentWeekFilter);
-                
-                // Check Lesson Match
-                let matchL = currentLessonFilter === 'ALL';
-                if (!matchL) {
-                    if (currentLessonFilter === 'ETC') {
-                        matchL = tag.includes('ETC');
-                    } else {
-                        // If they select "L1", match things with "L1" (this includes [W1 L1] and [W1 L1 ETC])
-                        matchL = tag.includes(currentLessonFilter);
-                    }
-                }
-                
-                return matchW && matchL;
+            const filtered = masterQuizData.filter(q => {
+                const tag = q.tag || '';
+
+                // Exact token checks prevent W1 matching W10-W14
+                const matchW = currentWeekFilter === 'ALL' || tagHasToken(tag, currentWeekFilter);
+                const matchL = currentLessonFilter === 'ALL' || tagHasToken(tag, currentLessonFilter);
+
+                let matchT = true;
+                if (currentTypeFilter === 'TF') matchT = isTrueFalseQuestion(q);
+                else if (currentTypeFilter === 'MCQ') matchT = !isTrueFalseQuestion(q);
+
+                return matchW && matchL && matchT;
             });
 
-            if (reloadQuestion && !quizContainer.classList.contains('hidden')) {
+            quizData = prepareSessionDeck(filtered);
+
+            if (reloadQuestion) {
                 currentQuestionIndex = 0;
-                score = 0;
                 userAnswers = new Array(quizData.length).fill(null);
                 loadQuestion();
             }
         }
 
-        function startQuiz() {
-            welcomeScreen.classList.add('hidden');
-            quizContainer.classList.remove('hidden');
-            quizContainer.classList.add('flex'); // Enable flexbox layout
-            
-            // Re-apply filters just to be safe
-            applyFilters(false);
-            
-            currentQuestionIndex = 0;
-            score = 0;
-            userAnswers = new Array(quizData.length).fill(null);
-            loadQuestion();
+        function toggleShuffle() {
+            shuffleEnabled = !shuffleEnabled;
+            if (shuffleEnabled) {
+                shuffleLabel.innerText = 'Shuffle: ON';
+                shuffleToggleBtn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 transition-all';
+            } else {
+                shuffleLabel.innerText = 'Shuffle: OFF';
+                shuffleToggleBtn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all';
+            }
+
+            // Re-prepare current active deck (keeps missed-only deck if in retry mode)
+            if (isRetryMissedMode) {
+                quizData = prepareSessionDeck(quizData);
+                currentQuestionIndex = 0;
+                userAnswers = new Array(quizData.length).fill(null);
+                loadQuestion();
+            } else {
+                applyFilters(true);
+            }
+        }
+
+        function toggleFiltersPanel() {
+            filtersVisible = !filtersVisible;
+            if (filtersVisible) {
+                filtersPanel.classList.remove('hidden');
+                filtersToggleLabel.innerText = 'Hide Filters';
+            } else {
+                filtersPanel.classList.add('hidden');
+                filtersToggleLabel.innerText = 'Show Filters';
+            }
+        }
+
+        // =========================================================================
+        // 6. QUIZ INTERACTION & RENDERING
+        // =========================================================================
+        function computeScore() {
+            let total = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null && quizData[idx] && ans === quizData[idx].correctAnswerIndex) {
+                    total++;
+                }
+            });
+            return total;
         }
 
         function loadQuestion() {
-            // Empty State Handling
+            // Empty Filter State
             if (quizData.length === 0) {
-                 questionText.innerText = "No questions match your selected filters.";
-                 optionsContainer.innerHTML = '';
-                 questionTracker.innerText = "0 OF 0";
-                 weekTag.innerText = "N/A";
-                 scoreTracker.innerText = "Score: 0";
-                 progressBar.style.width = "0%";
-                 explanationBox.classList.add('hidden');
-                 nextBtn.classList.add('hidden');
-                 prevBtn.disabled = true;
-                 prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                 return;
+                questionText.innerText = 'No questions match your current filter combination.';
+                optionsContainer.innerHTML = `
+                    <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-8 text-center text-slate-500 text-sm">
+                        Try switching the Week, Lesson, or Question Format filter above to view available questions.
+                    </div>
+                `;
+                questionTracker.innerText = '0 OF 0';
+                weekTag.innerText = 'N/A';
+                typeBadge.innerText = '—';
+                scoreTracker.innerText = 'Score: 0';
+                progressBar.style.width = '0%';
+                explanationBox.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                prevBtn.disabled = true;
+                prevBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                return;
             }
 
             const currentQ = quizData[currentQuestionIndex];
             isAnswered = userAnswers[currentQuestionIndex] !== null;
 
-            // Update Header & Progress
+            // Update Progress & Metadata
             questionTracker.innerText = `QUESTION ${currentQuestionIndex + 1} OF ${quizData.length}`;
-            weekTag.innerText = currentQ.tag || "Uncategorized";
-            
-            // Calculate real-time score
-            let currentScore = 0;
-            userAnswers.forEach((ans, index) => {
-                if(ans !== null && ans === quizData[index].correctAnswerIndex) {
-                    currentScore++;
-                }
-            });
-            score = currentScore;
-            scoreTracker.innerText = `Score: ${score}`;
+            weekTag.innerText = currentQ.tag || 'Uncategorized';
+            typeBadge.innerText = isTrueFalseQuestion(currentQ) ? 'True / False' : 'Multiple Choice';
+
+            const currentScore = computeScore();
+            scoreTracker.innerText = `Score: ${currentScore} / ${quizData.length}`;
             progressBar.style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
-            
-            // Populate Text
+
             questionText.innerText = currentQ.question;
             optionsContainer.innerHTML = '';
             explanationBox.classList.add('hidden');
 
-            // Previous Button Logic
+            // Previous Button State
             if (currentQuestionIndex === 0) {
                 prevBtn.disabled = true;
-                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                prevBtn.classList.add('opacity-40', 'cursor-not-allowed');
             } else {
                 prevBtn.disabled = false;
-                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                prevBtn.classList.remove('opacity-40', 'cursor-not-allowed');
             }
 
-            // Generate Options
-            if(currentQ.options && Array.isArray(currentQ.options)){
+            // Render Answer Option Buttons
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            const isTF = isTrueFalseQuestion(currentQ);
+            optionsContainer.className = isTF
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 flex-grow content-start'
+                : 'grid grid-cols-1 gap-3 mb-6 flex-grow content-start';
+
+            if (Array.isArray(currentQ.options)) {
                 currentQ.options.forEach((option, index) => {
                     const btn = document.createElement('button');
-                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-gray-200 transition-all font-medium text-gray-700 relative overflow-hidden focus:outline-none';
-                    btn.innerHTML = `<span class="relative z-10">${option}</span>`;
-                    
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white transition-all font-medium text-slate-700 flex items-center focus:outline-none';
+                    const badgeLabel = isTF ? (index + 1) : (letters[index] || (index + 1));
+                    btn.innerHTML = `<span class="option-badge">${badgeLabel}</span><span class="leading-snug">${option}</span>`;
+
                     if (isAnswered) {
                         btn.disabled = true;
                         if (index === currentQ.correctAnswerIndex) {
-                             btn.classList.add('correct');
+                            btn.classList.add('correct');
                         } else if (index === userAnswers[currentQuestionIndex]) {
-                             btn.classList.add('incorrect');
+                            btn.classList.add('incorrect');
                         } else {
-                             btn.classList.add('opacity-60');
+                            btn.classList.add('opacity-55');
                         }
                     } else {
-                         btn.classList.add('hover:border-indigo-400', 'hover:bg-indigo-50/50');
-                         btn.onclick = () => selectAnswer(index);
+                        const hoverClass = activeMode === 'finals'
+                            ? ['hover:border-teal-400', 'hover:bg-teal-50/40']
+                            : ['hover:border-indigo-400', 'hover:bg-indigo-50/40'];
+                        btn.classList.add(...hoverClass, 'cursor-pointer');
+                        btn.onclick = () => selectAnswer(index);
                     }
                     optionsContainer.appendChild(btn);
                 });
             }
 
-            // Show explanation immediately if already answered
             if (isAnswered) {
                 showExplanation(currentQ.explanation);
                 nextBtn.classList.remove('hidden');
@@ -445,45 +940,55 @@
             const currentQ = quizData[currentQuestionIndex];
             const buttons = optionsContainer.children;
 
-            // Apply visual feedback
             for (let i = 0; i < buttons.length; i++) {
                 buttons[i].disabled = true;
-                buttons[i].classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/50');
-                
+                buttons[i].classList.remove(
+                    'hover:border-indigo-400', 'hover:bg-indigo-50/40',
+                    'hover:border-teal-400', 'hover:bg-teal-50/40',
+                    'cursor-pointer'
+                );
+
                 if (i === currentQ.correctAnswerIndex) {
                     buttons[i].classList.add('correct');
                 } else if (i === selectedIndex) {
                     buttons[i].classList.add('incorrect');
                 } else {
-                    buttons[i].classList.add('opacity-60');
+                    buttons[i].classList.add('opacity-55');
                 }
             }
 
-            // Update Score visually
-            if (selectedIndex === currentQ.correctAnswerIndex) {
-                score++;
-                scoreTracker.innerText = `Score: ${score}`;
-            }
-            
-            showExplanation(currentQ.explanation || "No explanation provided.");
+            scoreTracker.innerText = `Score: ${computeScore()} / ${quizData.length}`;
+            showExplanation(currentQ.explanation);
             nextBtn.classList.remove('hidden');
             updateNextButtonText();
         }
 
-        function showExplanation(text) {
-            explanationText.innerText = text;
+        function showExplanation(rawText) {
+            const parsed = parseExplanation(rawText);
+            explanationText.innerText = parsed.main;
+
+            if (parsed.hook) {
+                memoryHookText.innerText = parsed.hook;
+                memoryHookBox.classList.remove('hidden');
+            } else {
+                memoryHookBox.classList.add('hidden');
+            }
+
             explanationBox.classList.remove('hidden');
         }
 
         function updateNextButtonText() {
-            if (currentQuestionIndex === quizData.length - 1) {
-                nextBtn.innerHTML = 'View Results <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
-                nextBtn.classList.replace('bg-gray-900', 'bg-indigo-600');
-                nextBtn.classList.replace('hover:bg-black', 'hover:bg-indigo-700');
+            const isLast = currentQuestionIndex === quizData.length - 1;
+            const accentBtn = activeMode === 'finals'
+                ? 'bg-teal-600 hover:bg-teal-700'
+                : 'bg-indigo-600 hover:bg-indigo-700';
+
+            if (isLast) {
+                nextBtn.innerHTML = 'View Results <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                nextBtn.className = `${accentBtn} text-white font-semibold py-2.5 px-7 rounded-xl transition-all shadow-md flex items-center text-sm`;
             } else {
-                nextBtn.innerHTML = 'Next Question <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
-                nextBtn.classList.replace('bg-indigo-600', 'bg-gray-900');
-                nextBtn.classList.replace('hover:bg-indigo-700', 'hover:bg-black');
+                nextBtn.innerHTML = 'Next Question <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
+                nextBtn.className = 'bg-slate-900 hover:bg-black text-white font-semibold py-2.5 px-7 rounded-xl transition-all shadow-md flex items-center text-sm';
             }
         }
 
@@ -503,42 +1008,124 @@
             }
         }
 
+        // =========================================================================
+        // 7. RESULTS, RETAKE & RETRY MISSED QUESTIONS
+        // =========================================================================
         function showResults() {
             quizContainer.classList.add('hidden');
             quizContainer.classList.remove('flex');
             resultsScreen.classList.remove('hidden');
             resultsScreen.classList.add('flex');
-            
+
             let finalScore = 0;
-            userAnswers.forEach((ans, idx) => {
-                if(ans === quizData[idx].correctAnswerIndex) finalScore++;
+            let mcqTotal = 0, mcqCorrect = 0;
+            let tfTotal = 0, tfCorrect = 0;
+            const missedCount = [];
+
+            quizData.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correctAnswerIndex;
+                if (isCorrect) finalScore++;
+                else missedCount.push(idx);
+
+                if (isTrueFalseQuestion(q)) {
+                    tfTotal++;
+                    if (isCorrect) tfCorrect++;
+                } else {
+                    mcqTotal++;
+                    if (isCorrect) mcqCorrect++;
+                }
             });
 
             const percentage = quizData.length > 0 ? Math.round((finalScore / quizData.length) * 100) : 0;
             let message = '';
-            
-            if(percentage >= 90) message = "Exceptional! You have a solid grasp of this section.";
-            else if(percentage >= 75) message = "Great job! Keep reviewing the minor details.";
-            else if(percentage >= 60) message = "Good effort. Review the specific theories and names.";
-            else message = "Keep studying! Use MAIA's explanations to distinguish key definitions.";
+            if (percentage >= 90) message = 'Exceptional mastery! You are exam-ready for this section.';
+            else if (percentage >= 75) message = 'Strong performance! Drill the missed items to lock in an A+.';
+            else if (percentage >= 60) message = 'Good progress. Revisit MAIA\'s Memory Hooks on the tricky theories.';
+            else message = 'Keep pushing! Use Retry Missed Questions to turn weak spots into strengths.';
+
+            const modeCfg = EXAM_CONFIG[activeMode];
+            document.getElementById('results-mode-label').innerText = `${modeCfg ? modeCfg.name : 'Review'} • ${isRetryMissedMode ? 'Missed Questions Drill' : 'Selected Deck'}`;
 
             document.getElementById('final-score').innerHTML = `
-                You scored <span class="font-bold text-indigo-700">${finalScore} out of ${quizData.length}</span> 
-                <span class="text-gray-400 mx-2">|</span> 
-                <span class="font-bold">${percentage}%</span>
-                <span class="block mt-3 text-base text-gray-500 font-normal">${message}</span>
+                You scored <span class="font-extrabold text-indigo-700">${finalScore} out of ${quizData.length}</span>
+                <span class="text-slate-300 mx-2">|</span>
+                <span class="font-extrabold text-slate-900">${percentage}%</span>
+                <span class="block mt-3 text-sm sm:text-base text-slate-500 font-normal">${message}</span>
             `;
+
+            // Breakdown Pills
+            const breakdownEl = document.getElementById('results-breakdown');
+            breakdownEl.innerHTML = '';
+            if (mcqTotal > 0) {
+                breakdownEl.innerHTML += `<span class="bg-indigo-50 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-lg">Multiple Choice: ${mcqCorrect}/${mcqTotal}</span>`;
+            }
+            if (tfTotal > 0) {
+                breakdownEl.innerHTML += `<span class="bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1.5 rounded-lg">True / False: ${tfCorrect}/${tfTotal}</span>`;
+            }
+            breakdownEl.innerHTML += `<span class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">Missed: ${missedCount.length}</span>`;
+
+            // Show or hide "Retry Missed Questions" button
+            const retryBtn = document.getElementById('retry-missed-btn');
+            if (missedCount.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.innerText = `Retry Missed Questions (${missedCount.length})`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
         }
 
-        function resetQuiz() {
+        function retryMissedQuestions() {
+            const missedQuestions = quizData.filter((q, idx) => userAnswers[idx] !== q.correctAnswerIndex);
+            if (missedQuestions.length === 0) return;
+
+            isRetryMissedMode = true;
+            retryModeBadge.classList.remove('hidden');
+            quizData = prepareSessionDeck(missedQuestions);
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+
             resultsScreen.classList.add('hidden');
             resultsScreen.classList.remove('flex');
-            welcomeScreen.classList.remove('hidden');
-            
-            // Reset Next button styles
-            nextBtn.classList.replace('bg-indigo-600', 'bg-gray-900');
-            nextBtn.classList.replace('hover:bg-indigo-700', 'hover:bg-black');
+            quizContainer.classList.remove('hidden');
+            quizContainer.classList.add('flex');
+            loadQuestion();
         }
+
+        function retakeCurrentDeck() {
+            isRetryMissedMode = false;
+            retryModeBadge.classList.add('hidden');
+
+            resultsScreen.classList.add('hidden');
+            resultsScreen.classList.remove('flex');
+            quizContainer.classList.remove('hidden');
+            quizContainer.classList.add('flex');
+
+            applyFilters(true);
+        }
+
+        // =========================================================================
+        // 8. KEYBOARD NAVIGATION SUPPORT (Desktop Convenience)
+        // =========================================================================
+        document.addEventListener('keydown', (e) => {
+            if (quizContainer.classList.contains('hidden') || quizData.length === 0) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            if (!isAnswered && currentQ && Array.isArray(currentQ.options)) {
+                const numKey = parseInt(e.key, 10);
+                if (!isNaN(numKey) && numKey >= 1 && numKey <= currentQ.options.length) {
+                    selectAnswer(numKey - 1);
+                    return;
+                }
+            }
+
+            if ((e.key === 'Enter' || e.key === 'ArrowRight') && isAnswered) {
+                e.preventDefault();
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft' && currentQuestionIndex > 0) {
+                e.preventDefault();
+                prevQuestion();
+            }
+        });
     </script>
 </body>
 </html>
